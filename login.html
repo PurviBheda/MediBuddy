@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediBuddy - Doctors Login</title>
+
+    <!-- Google Font: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #ECF6FD; /* website background */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Logo */
+        .logo {
+            margin: 40px 0 20px 0;
+            background: #022563; /* primary color */
+            color: #FFFFFF;
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        /* Login box */
+        .login-container {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
+            width: 400px;
+        }
+
+        .login-container h2 {
+            margin-bottom: 25px;
+            color: #022563;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        .login-container label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .login-container input:focus {
+            border: 1px solid #022563;
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #022563;
+            color: white;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .login-container button:hover {
+            background: #004aad;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Logo -->
+    <div class="logo">MediBuddy</div>
+    <!-- Login Box -->
+    <div class="login-container">
+        <h2>Doctors Login</h2>
+        <form id="loginForm" autocomplete="off">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter Username" autocomplete="new-username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter Password" autocomplete="new-password" required>
+
+            <button type="submit">Login Here</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault(); 
+
+            const res = await fetch("http://localhost:5000/admin/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    username: document.getElementById("username").value,
+                    password: document.getElementById("password").value
+                })
+            });
+
+            const data = await res.json();
+
+            if (data.success) {
+                alert("Login Successful ✅");
+                window.location.href = "admin.html"; // redirect to dashboard
+            } else {
+                alert("Invalid Credentials ❌");
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediBuddy Registration</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: url("Hospital.jpg")
+      no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center; /* move to left */
+      min-height: 100vh;
+      position: relative;
+      padding-left: 8%;
+    }
+
+    /* soft overlay for readability */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(2px);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 400px;
+      text-align: left;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      background: #0066ff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0, 102, 255, 0.4);
+    }
+
+    p {
+      font-size: 14px;
+      color: #0d2356;
+      font-weight: 600;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #0d2356;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.3); /* transparent */
+      color: #0d2356;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      background: rgba(255, 255, 255, 0.6);
+      border-color: #0066ff;
+      box-shadow: 0 0 8px rgba(0, 102, 255, 0.5);
+    }
+
+    .form-group textarea {
+      resize: none;
+      height: 50px;
+    }
+
+    .btn-container {
+      text-align: left;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 160px;
+      padding: 10px;
+      background: #0066ff;
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: 0.3s;
+      box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+    }
+
+    .btn:hover {
+      background: #004ecc;
+      box-shadow: 0 0 20px rgba(0, 102, 255, 0.6);
+    }
+
+    .login-link {
+      text-align: left;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #333;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        justify-content: center;
+        padding-left: 0;
+      }
+
+      .container {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">MediBuddy</div>
+    <p>Register now with MediBuddy to connect with trusted doctors and manage your health appointments online.</p>
+
+    <form id="regForm">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+      </div>
+
+      <div class="form-group">
+        <label>Email ID</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label>Mobile No.</label>
+        <input type="tel" name="mobile" placeholder="Enter mobile number" required>
+      </div>
+
+      <div class="form-group">
+        <label>Gender</label>
+        <input type="text" name="gender" placeholder="Enter gender" required>
+      </div>
+
+      <div class="form-group">
+        <label>DOB</label>
+        <input type="date" name="dob" required>
+      </div>
+
+      <div class="form-group">
+        <label>Address</label>
+        <textarea name="address" placeholder="Enter address" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+      </div>
+
+      <div class="btn-container">
+        <button class="btn" type="submit">Register Here</button>
+      </div>
+
+      <div class="login-link">Already have an account?</div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("regForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const data = {
+        name: document.querySelector("input[name=name]").value,
+        email: document.querySelector("input[name=email]").value,
+        mobile: document.querySelector("input[name=mobile]").value,
+        gender: document.querySelector("input[name=gender]").value,
+        dob: document.querySelector("input[name=dob]").value,
+        address: document.querySelector("textarea[name=address]").value,
+        password: document.querySelector("input[name=password]").value,
+      };
+
+      const res = await fetch("http://localhost:5000/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      const result = await res.json();
+      alert(result.message);
+
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

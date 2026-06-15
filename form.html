@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediBuddy Appointment Form</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: url("bg img.jpg") 
+      no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* soft transparent overlay for better readability */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(2px);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.3);
+      padding: 40px;
+      border-radius: 12px;
+      width: 500px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      background: #0066ff;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    form div {
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+    }
+
+    label {
+      width: 130px;
+      font-weight: 600;
+      color: #000;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    textarea {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    textarea {
+      resize: none;
+      height: 70px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 35px;
+    }
+
+    .checkbox-group label {
+      font-weight: 600;
+      color: #000;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn {
+      display: block;
+      margin: 20px auto 0;
+      background: #0d1b4c;
+      color: white;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #001a66;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="logo">MediBuddy</div>
+    </div>
+
+    <form id="appointmentForm">
+      <div>
+        <label>Patient Name</label>
+        <input type="text" name="patientName" required>
+      </div>
+      <div>
+        <label>Age</label>
+        <input type="number" name="age" required>
+      </div>
+      <div>
+        <label>DOB</label>
+        <input type="date" name="dob" required>
+      </div>
+      <div>
+        <label>Address</label>
+        <textarea name="address" required></textarea>
+      </div>
+      <div>
+        <label>Appt. Date</label>
+        <input type="date" id="appointmentDate" name="appointmentDate" required>
+      </div>
+      <div>
+        <label>Appt. Time</label>
+        <input type="time" id="appointmentTime" name="appointmentTime" required>
+      </div>
+      <div style="align-items: flex-start;">
+        <label>Disease</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="appointment" value="Dental"> Dental</label>
+          <label><input type="checkbox" name="appointment" value="Eye"> Eye</label>
+          <label><input type="checkbox" name="appointment" value="Skin"> Skin</label>
+          <label><input type="checkbox" name="appointment" value="Surgical"> Surgical</label>
+        </div>
+      </div>
+      <button type="submit" class="btn">Submit Here!!</button>
+    </form>
+  </div>
+
+  <script>
+  document.getElementById("appointmentForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const selectedAppointments = Array.from(document.querySelectorAll("input[name='appointment']:checked"))
+      .map(cb => cb.value);
+
+    const appointmentDate = document.getElementById("appointmentDate").value;
+    let appointmentTime = document.getElementById("appointmentTime").value;
+
+    if (appointmentTime && appointmentTime.length === 5) {
+      appointmentTime += ":00";
+    }
+
+    const data = {
+      patientName: document.querySelector("input[name='patientName']").value,
+      age: document.querySelector("input[name='age']").value,
+      dob: document.querySelector("input[name='dob']").value,
+      address: document.querySelector("textarea[name='address']").value,
+      appointmentDate,
+      appointmentTime,
+      appointment: selectedAppointments,
+    };
+
+    const res = await fetch("http://localhost:5000/appointment", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+
+    const result = await res.json();
+    alert(result.message);
+    window.location.href = "index.html";
+  });
+  </script>
+</body>
+</html>
